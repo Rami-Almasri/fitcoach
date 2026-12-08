@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'readiness_disclaimer' => 'الجاهزية تقدير مبني على مدخلات الاستشفاء التي تسجلها بنفسك. وهي للإرشاد التدريبي فقط وليست نصيحة طبية.',
+    'unit_not_allowed' => 'الوحدة غير صالحة لنوع القياس هذا.',
+    'library_locked' => 'عناصر مكتبة المنصة لا يعدلها إلا مسؤولو المنصة.',
+    'photo_not_visible' => 'هذه الصورة غير مشاركة معك.',
+    'checkin_not_open' => 'لم يعد بالإمكان إرسال هذه المتابعة.',
+    'checkin_not_submitted' => 'يمكن مراجعة المتابعات المرسلة فقط.',
+    'answer_required' => 'هذا السؤال مطلوب.',
+    'answer_invalid' => 'الإجابة غير صالحة لهذا السؤال.',
+    'answer_out_of_range' => 'يجب أن تكون الإجابة بين :min و :max.',
+    'question_options_required' => 'أسئلة الاختيار تحتاج إلى خيار واحد على الأقل.',
+    'appointment_overlap' => 'لدى المدرب موعد آخر في هذا الوقت.',
+    'appointment_outside_availability' => 'الوقت المحدد خارج أوقات توفر المدرب.',
+    'appointment_invalid_transition' => 'تغيير الحالة هذا غير مسموح.',
+    'appointment_booking_disabled' => 'الحجز عبر الإنترنت غير مفعل لهذا النادي.',
+    'appointment_no_coach' => 'ليس لديك مدرب معين.',
+    'appointment_cancel_cutoff' => 'لم يعد بالإمكان إلغاء هذا الموعد عبر الإنترنت.',
+    'coach_required' => 'يجب اختيار مدرب.',
+    'class_session_unavailable' => 'هذه الحصة غير متاحة للحجز.',
+    'class_already_booked' => 'لديك حجز في هذه الحصة بالفعل.',
+    'class_not_booked' => 'ليس لديك حجز في هذه الحصة.',
+    'habit_not_scheduled' => 'هذه العادة غير مفعلة في التاريخ المحدد.',
+    'player_not_accessible' => 'بعض اللاعبين غير معينين لك.',
+];

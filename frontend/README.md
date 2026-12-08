@@ -1,16 +1,38 @@
-# React + Vite
+# FitCoach — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React 18 + Vite SPA (MUI 6, React Router 6 data router, TanStack Query 5, react-hook-form, i18next EN/AR with RTL, recharts).
 
-Currently, two official plugins are available:
+## Run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+cp .env.example .env      # VITE_API_URL=http://127.0.0.1:8000/api/v1
+npm install
+npm run dev               # http://127.0.0.1:5173
+npm run build             # production build → dist/
+```
 
-## React Compiler
+`VITE_GYM_SLUG` (optional) picks the gym whose public branding is loaded for guests. `?gym=<slug>` in any URL overrides it (and is remembered).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Structure
 
-## Expanding the Oxlint configuration
+```
+src/
+  api/          client.js (axios + error normalisation), resource.js (REST factory), params.js, auth.js, shell.js, <domain>.js
+  app/          providers: Auth, Bootstrap (public branding), Theme (branding/mode/RTL), Toast, Confirm, QueryClient, ErrorBoundary
+  components/   design system (see components/README.md) — form/, table/, charts/, display/, feedback/, inputs/
+  features/     <domain>/ pages & domain components (auth, account, dashboard, errors, public, …)
+  hooks/        usePageTitle, useFormat, useList, useDebounce
+  i18n/         i18next setup + locales/en.json, ar.json (UI chrome only)
+  layouts/      AuthLayout, PublicLayout, AdminLayout, CoachLayout, PlayerLayout, shell/ (AppShell, Sidebar, top bar)
+  routes/       index.jsx (router), admin|coach|player|publicRoutes.jsx, nav/*.js, registry.js, guards/
+  utils/        format.js (Intl formatting), color.js, files.js, storage.js
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+**How to add pages, routes and nav items, and how to use the DataTable, forms and API:** see [`src/components/README.md`](src/components/README.md).
+
+## Conventions
+
+- Check permissions with `useCan('players.create')` and features with `useFeature('nutrition')`. Never check role names.
+- Business data and its translations come from the API. `en.json` / `ar.json` hold UI labels only, and every key must exist in both files.
+- Every page has a loading skeleton, an error state with retry, an empty state with a CTA, and a responsive layout.
+- Don't leave `console.log` calls or mock data arrays in the code.

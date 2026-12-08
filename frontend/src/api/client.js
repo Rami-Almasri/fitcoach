@@ -48,6 +48,11 @@ export const api = axios.create({
   timeout: 30000,
 })
 
+// Portfolio demo build: answer every request from recorded fixtures (no backend). Tree-shaken otherwise.
+if (import.meta.env.VITE_DEMO === '1') {
+  api.defaults.adapter = async (config) => (await import('../demo/demoAdapter')).demoAdapter(config)
+}
+
 api.interceptors.request.use((config) => {
   const token = tokenStore.get()
   if (token) config.headers.Authorization = `Bearer ${token}`
@@ -92,7 +97,10 @@ api.interceptors.response.use(
     if (normalized.status === 401 && !isLogin && !error?.config?.skipAuthRedirect) {
       tokenStore.clear()
       if (unauthorizedHandler) unauthorizedHandler()
-      else if (!window.location.pathname.startsWith('/login')) window.location.assign('/login')
+      else {
+        const login = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/login`
+        if (!window.location.pathname.startsWith(login)) window.location.assign(login)
+      }
     }
     return Promise.reject(normalized)
   },

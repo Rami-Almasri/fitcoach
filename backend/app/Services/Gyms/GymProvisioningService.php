@@ -27,6 +27,7 @@ class GymProvisioningService
             $gym = Gym::create($attributes);
 
             $this->cloneRoleTemplates($gym);
+            \App\Services\Cms\LegalPageTemplates::ensureFor($gym);
 
             if ($owner) {
                 $this->createOwner($gym, $owner);

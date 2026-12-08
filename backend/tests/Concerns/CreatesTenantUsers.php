@@ -51,7 +51,7 @@ trait CreatesTenantUsers
         $user = $this->userWithRole($gym, 'Coach');
         Coach::factory()->create(['gym_id' => $gym->id, 'user_id' => $user->id]);
 
-        return $user->load('coach');
+        return $this->inGym($gym, fn () => $user->load('coach'));
     }
 
     protected function playerOf(Gym $gym, ?User $coachUser = null): User
@@ -60,10 +60,10 @@ trait CreatesTenantUsers
         Player::factory()->create([
             'gym_id' => $gym->id,
             'user_id' => $user->id,
-            'coach_id' => $coachUser?->coach?->id,
+            'coach_id' => $coachUser ? $this->inGym($gym, fn () => $coachUser->loadMissing('coach')->coach?->id) : null,
         ]);
 
-        return $user->load('player');
+        return $this->inGym($gym, fn () => $user->load('player'));
     }
 
     protected function superAdmin(): User

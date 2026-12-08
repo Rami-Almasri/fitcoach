@@ -14,17 +14,10 @@ export const authApi = {
   resetPassword: (payload) => api.post('/auth/reset-password', payload).then((r) => r.data),
   /** → `{ token?, user? }` depending on backend (email verification may be required). */
   register: (payload) => api.post('/auth/register', payload).then(unwrap),
-  /** PUT /auth/profile — multipart automatically when an avatar File is present. */
-  updateProfile: (data) => {
-    if (containsFile(data)) {
-      const form = toFormData(data)
-      form.append('_method', 'PUT')
-      return api.post('/auth/profile', form).then(unwrap)
-    }
-    return api.put('/auth/profile', data).then(unwrap)
-  },
+  /** POST /auth/profile `{ first_name, last_name, phone, locale, timezone, theme_preference, avatar(File) }` → user. Multipart when a File is present. */
+  updateProfile: (data) => api.post('/auth/profile', containsFile(data) ? toFormData(data) : data).then(unwrap),
   changePassword: (payload) => api.put('/auth/password', payload).then((r) => r.data),
-  /** → `{ data: sessions[], meta }` — each session `{ id, name, ip_address, user_agent, last_used_at, is_current }` */
+  /** → `{ data: sessions[], meta }` — each session `{ id, name, last_used_at, created_at, expires_at, is_current }` */
   sessions: (params = {}) => api.get('/auth/sessions', { params }).then(unwrapList),
   revokeSession: (id) => api.delete(`/auth/sessions/${id}`).then((r) => r.data),
   revokeOtherSessions: () => api.delete('/auth/sessions').then((r) => r.data),

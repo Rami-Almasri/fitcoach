@@ -61,6 +61,9 @@ class DemoTenantSeeder extends Seeder
             'status' => 'active',
         ], ['first_name' => 'Omar', 'last_name' => 'Fahad', 'email' => 'owner@pulse.test']);
 
+        // Showcase gym: switch on the optional modules that are off by default.
+        features()->setForGym($iron->id, ['marketplace' => true, 'classes' => true]);
+
         $tenant->runAs($iron->id, function () use ($provisioner, $iron) {
             $alex = $this->coach($provisioner, $iron, [
                 'first_name' => 'Alex', 'last_name' => 'Morgan', 'email' => 'coach@ironhouse.test',

@@ -33,6 +33,12 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
         ]);
         $middleware->api(prepend: [SetLocale::class]);
+        // Resolve the tenant before implicit route-model binding so {model} lookups are gym-scoped
+        // (auth already precedes SubstituteBindings in the default priority list).
+        $middleware->prependToPriorityList(
+            before: \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            prepend: SetTenant::class,
+        );
         $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {

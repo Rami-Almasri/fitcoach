@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'contact_received' => 'Thanks! Your message has been sent. We will get back to you soon.',
+    'already_purchased' => 'You already own this program.',
+    'listing_unavailable' => 'This program is not available for purchase.',
+    'purchase_pending' => 'Your order was created. Access is granted once the payment is confirmed.',
+    'purchase_completed' => 'Purchase complete. You now have access to this program.',
+    'review_requires_purchase' => 'Only buyers with a confirmed purchase can review this program.',
+    'review_exists' => 'You have already reviewed this purchase.',
+    'review_submitted' => 'Thanks! Your review will appear after moderation.',
+    'listing_not_editable' => 'Published listings can only be archived. Archive it and create a new version to change it.',
+    'listing_incomplete' => 'Add a title, description and price before submitting for review.',
+    'ai_not_configured' => 'AI provider not configured. Enable the Anthropic integration with an API key in Admin → Integrations.',
+    'ai_not_ready' => 'Only drafts that are ready can be accepted.',
+    'ai_accepted' => 'Draft accepted. Open it in the builder to review and edit — nothing was applied to the player.',
+    'export_in_progress' => 'An export is already being prepared.',
+    'export_requested' => 'Your data export is being prepared. You will find the download link in your data exports.',
+    'deletion_requested' => 'Your account deletion request was received. Your account is deactivated and will be permanently anonymized after the retention period.',
+    'deletion_cancelled' => 'Your deletion request was cancelled and your account is active again.',
+    'deletion_not_pending' => 'There is no pending deletion request for this account.',
+    'deletion_not_allowed' => 'This account cannot be deleted from here. Contact support.',
+    'integration_unknown' => 'Unknown integration.',
+    'integration_missing_credentials' => 'Required credentials are missing.',
+];

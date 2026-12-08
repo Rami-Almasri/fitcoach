@@ -24,12 +24,12 @@ class RoleTemplateSeeder extends Seeder
             'Gym Owner' => [
                 'description' => 'Full control of the gym',
                 'locked' => true,
-                'permissions' => $all->reject(fn ($p) => in_array($p, $platformOnly, true) || $p === 'training.log')->values()->all(),
+                'permissions' => $all->reject(fn ($p) => in_array($p, $platformOnly, true) || in_array($p, ['training.log', 'portal.player'], true))->values()->all(),
             ],
             'Gym Manager' => [
                 'description' => 'Runs day-to-day operations',
                 'permissions' => $all->reject(fn ($p) => in_array($p, $platformOnly, true)
-                    || in_array($p, ['roles.manage', 'settings.manage', 'integrations.manage', 'payments.refund', 'training.log'], true))->values()->all(),
+                    || in_array($p, ['roles.manage', 'settings.manage', 'integrations.manage', 'payments.refund', 'training.log', 'portal.player'], true))->values()->all(),
             ],
             'Coach' => [
                 'description' => 'Coaches assigned players',
@@ -62,7 +62,7 @@ class RoleTemplateSeeder extends Seeder
                 'permissions' => [
                     'portal.admin', 'players.view', 'players.view_all', 'players.create', 'players.update',
                     'coaches.view', 'memberships.view', 'memberships.manage', 'payments.view', 'calendar.view',
-                    'appointments.manage', 'classes.manage',
+                    'appointments.manage', 'classes.manage', 'payments.record', 'invoices.manage',
                 ],
             ],
             'Player' => [

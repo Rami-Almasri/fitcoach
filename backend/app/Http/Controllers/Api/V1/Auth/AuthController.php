@@ -94,7 +94,7 @@ class AuthController extends ApiController
             'last_name' => ['required', 'string', 'max:80'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'phone' => ['nullable', 'string', 'max:40'],
-            'password' => ['required', 'confirmed', PasswordRule::min(8)->letters()->numbers()],
+            'password' => ['required', 'confirmed', PasswordRule::min((int) settings('security.password_min_length', 8))->letters()->numbers()],
             'accept_terms' => ['accepted'],
         ]);
 
@@ -128,6 +128,8 @@ class AuthController extends ApiController
                 'consented_at' => now(),
             ]);
 
+            app(\App\Services\Privacy\ConsentService::class)->record($user, 'terms');
+
             return $user;
         });
 
@@ -154,7 +156,7 @@ class AuthController extends ApiController
         $request->validate([
             'token' => ['required', 'string'],
             'email' => ['required', 'email'],
-            'password' => ['required', 'confirmed', PasswordRule::min(8)->letters()->numbers()],
+            'password' => ['required', 'confirmed', PasswordRule::min((int) settings('security.password_min_length', 8))->letters()->numbers()],
         ]);
 
         $status = Password::reset(
@@ -199,7 +201,7 @@ class AuthController extends ApiController
     {
         $request->validate([
             'current_password' => ['required', 'current_password:sanctum'],
-            'password' => ['required', 'confirmed', 'different:current_password', PasswordRule::min(8)->letters()->numbers()],
+            'password' => ['required', 'confirmed', 'different:current_password', PasswordRule::min((int) settings('security.password_min_length', 8))->letters()->numbers()],
         ]);
 
         $user = $request->user();

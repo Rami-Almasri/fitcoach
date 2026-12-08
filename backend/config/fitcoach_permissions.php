@@ -100,6 +100,8 @@ return [
         'payments.view' => 'View payments',
         'payments.refund' => 'Refund payments',
         'coupons.manage' => 'Manage coupons',
+        'payments.record' => 'Record manual payments',
+        'invoices.manage' => 'Create / edit / void invoices',
     ],
     'engagement' => [
         'gamification.manage' => 'Manage gamification',

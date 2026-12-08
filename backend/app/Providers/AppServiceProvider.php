@@ -54,7 +54,7 @@ class AppServiceProvider extends ServiceProvider
             'training_goal' => \App\Models\TrainingGoal::class,
             'player_goal' => \App\Models\PlayerGoal::class,
             'feature' => \App\Models\Feature::class,
-            ...config('fitcoach_morph_map', []),
+            ...collect(config('morph', []))->collapse()->all(),
         ]);
 
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(240)->by($request->user()?->id ?: $request->ip()));

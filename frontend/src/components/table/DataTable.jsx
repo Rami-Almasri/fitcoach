@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import {
   Box, Button, Card, Checkbox, Collapse, Divider, IconButton, ListItemIcon, ListItemText, Menu, MenuItem, Stack, Table, TableBody,
   TableCell, TableContainer, TableHead, TablePagination, TableRow, TableSortLabel, Tooltip, Typography, alpha, useMediaQuery, useTheme,
-  Badge, Checkbox as MenuCheckbox,
+  Badge,
 } from '@mui/material'
 import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded'
 import ViewColumnRoundedIcon from '@mui/icons-material/ViewColumnRounded'
@@ -20,7 +20,7 @@ import EmptyState from '../feedback/EmptyState'
 import ErrorState from '../feedback/ErrorState'
 import { useConfirm } from '../../app/ConfirmProvider'
 import { useToast } from '../../app/ToastProvider'
-import { STORAGE_KEYS, storageGet, storageSet } from '../../utils/storage'
+import { storageGet, storageSet } from '../../utils/storage'
 
 const colKey = (c) => c.key || c.field
 
@@ -164,7 +164,7 @@ export default function DataTable({
   const pageIds = rows.map(getRowId)
   const allOnPage = pageIds.length > 0 && pageIds.every((id) => selected.includes(id))
   const someOnPage = pageIds.some((id) => selected.includes(id))
-  const selectedRows = useMemo(() => rows.filter((r) => selected.includes(getRowId(r))), [rows, selected, getRowId])
+  const selectedRows = rows.filter((r) => selected.includes(getRowId(r)))
 
   const toggleCol = (key) => {
     const next = hidden.includes(key) ? hidden.filter((k) => k !== key) : [...hidden, key]
@@ -246,7 +246,7 @@ export default function DataTable({
                   .filter((c) => c.hideable !== false)
                   .map((c) => (
                     <MenuItem key={colKey(c)} onClick={() => toggleCol(colKey(c))} dense>
-                      <MenuCheckbox size="small" checked={!hidden.includes(colKey(c))} sx={{ p: 0.5 }} />
+                      <Checkbox size="small" checked={!hidden.includes(colKey(c))} sx={{ p: 0.5 }} />
                       <ListItemText>{c.headerName}</ListItemText>
                     </MenuItem>
                   ))}

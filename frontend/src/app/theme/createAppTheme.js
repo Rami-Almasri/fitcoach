@@ -255,7 +255,7 @@ export function createAppTheme({ mode = 'dark', direction = 'ltr', language = 'e
         root: { borderRadius: 8, fontWeight: 600, fontSize: '0.75rem', height: 26 },
         sizeSmall: { height: 22, fontSize: '0.6875rem' },
         outlined: { borderColor: s.borderStrong },
-        filled: { backgroundColor: s.selected },
+        colorDefault: { '&.MuiChip-filled': { backgroundColor: s.selected } },
       },
     },
     MuiTooltip: {

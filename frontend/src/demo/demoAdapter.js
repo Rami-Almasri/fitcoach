@@ -91,7 +91,9 @@ export async function demoAdapter(config) {
 
   const role = roleFromToken(token)
   const sets = [role, 'public'].filter(Boolean)
-  for (const r of sets) {
+  // Workout sessions are simulated below (fresh start time, completion with PRs) — never replayed from recordings.
+  const simulated = method === 'POST' && /^\/player\/workout-logs(\/\d+\/(complete|abandon))?$/.test(path)
+  for (const r of simulated ? [] : sets) {
     const fx = await fixturesFor(r)
     const hit = (lang === 'ar' && fx[`ar|${fullKey}`]) || fx[fullKey] || (lang === 'ar' && fx[`ar|${bare}`]) || fx[bare]
     if (hit) return respond(config, hit.status, hit.body)
